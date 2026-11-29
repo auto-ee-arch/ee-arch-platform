@@ -1,0 +1,42 @@
+apiVersion: ee-arch/v1
+kind: Network
+metadata:
+  id: platform.vehicle-ethernet
+  owner: platform
+spec:
+  protocol: ETHERNET
+  vlanId: 10
+---
+apiVersion: ee-arch/v1
+kind: Network
+metadata:
+  id: platform.body-can
+  owner: platform
+spec:
+  protocol: CAN
+---
+apiVersion: ee-arch/v1
+kind: ECU
+metadata:
+  id: platform.central-hpc
+  owner: platform
+spec:
+  cpuCapacityPercent: 100
+  memoryCapacityMiB: 1024
+  connections:
+    - networkRef: platform.vehicle-ethernet
+      ipAddress: 192.0.2.10
+    - networkRef: platform.body-can
+---
+apiVersion: ee-arch/v1
+kind: ECU
+metadata:
+  id: platform.front-zone
+  owner: platform
+spec:
+  cpuCapacityPercent: 100
+  memoryCapacityMiB: 256
+  connections:
+    - networkRef: platform.vehicle-ethernet
+      ipAddress: 192.0.2.20
+    - networkRef: platform.body-can
